@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comparateur robots tondeuses - pelouse 800 m²</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cp-bg);
+      color: var(--cp-text);
+      font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+    }
+
+    a {
+      color: var(--cp-link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.55fr);
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+
+    .panel,
+    .card,
+    .model-card,
+    .filter-bar,
+    .table-wrap {
+      background: var(--cp-surface);
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
+    }
+
+    .panel {
+      padding: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      color: var(--cp-accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 18px;
+    }
+
+    .lead {
+      color: var(--cp-text-muted);
+      font-size: 18px;
+      max-width: 860px;
+      margin: 18px 0 0;
+    }
+
+    .note {
+      color: var(--cp-text-muted);
+      font-size: 13px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .metric {
+      background: var(--cp-surface-soft);
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      padding: 14px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 22px;
+    }
+
+    .metric span {
+      color: var(--cp-text-muted);
+      font-size: 13px;
+    }
+
+    .verdict {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .verdict-item {
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      padding: 14px;
+      background: var(--cp-surface-soft);
+    }
+
+    .verdict-item .rank {
+      color: var(--cp-accent);
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .verdict-item p {
+      margin: 8px 0 0;
+      color: var(--cp-text-muted);
+      font-size: 14px;
+    }
+
+    .filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 16px;
+      margin: 20px 0;
+      background: var(--cp-panel-strong);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(5, minmax(130px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--cp-text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    input,
+    select,
+    button {
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      font: inherit;
+      min-height: 42px;
+      padding: 9px 12px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid var(--cp-accent);
+      outline-offset: 1px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .primary {
+      background: var(--cp-accent);
+      border-color: var(--cp-accent);
+      color: var(--cp-accent-fg);
+    }
+
+    .primary:hover {
+      background: var(--cp-accent-hover);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tab {
+      border-color: var(--cp-border);
+      background: var(--cp-surface-soft);
+      color: var(--cp-text);
+      min-height: 34px;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .tab.active {
+      background: var(--cp-accent-soft);
+      border-color: var(--cp-accent);
+      color: var(--cp-accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .model-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .model-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      color: var(--cp-text-muted);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .model-title {
+      margin-top: 4px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .score {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--cp-accent-soft);
+      color: var(--cp-accent);
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      padding: 3px 8px;
+      color: var(--cp-text-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge.good {
+      border-color: var(--cp-success);
+      color: var(--cp-success);
+    }
+
+    .badge.warn {
+      border-color: var(--cp-warning);
+      color: var(--cp-warning);
+    }
+
+    .badge.bad {
+      border-color: var(--cp-danger);
+      color: var(--cp-danger);
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .spec {
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      padding: 10px;
+      background: var(--cp-surface-soft);
+    }
+
+    .spec b {
+      display: block;
+      font-size: 16px;
+    }
+
+    .spec span {
+      color: var(--cp-text-muted);
+      font-size: 12px;
+    }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .pros-cons ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .pros-cons li {
+      margin: 4px 0;
+    }
+
+    .section {
+      margin: 22px 0;
+    }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 18px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--cp-text-muted);
+    }
+
+    .table-wrap {
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1080px;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--cp-border);
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--cp-surface);
+      color: var(--cp-text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 12px;
+    }
+
+    tr:hover td {
+      background: var(--cp-highlight);
+    }
+
+    .footer {
+      margin-top: 26px;
+      color: var(--cp-text-muted);
+      font-size: 13px;
+    }
+
+    .mono {
+      font-family: Consolas, "Courier New", Courier, monospace;
+    }
+
+    @media (max-width: 1100px) {
+      .hero,
+      .cards-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        padding: 16px;
+      }
+
+      .summary-grid,
+      .grid,
+      .filters,
+      .specs,
+      .pros-cons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="panel">
+        <div class="eyebrow">Aide au choix - robot tondeuse autonome</div>
+        <h1>Pelouse 800 m², 2 tontes/semaine : privilégier la navigation fiable plutôt que la conso</h1>
+        <p class="lead">
+          Comparateur interactif des robots tondeuses disponibles ou couramment vendus en France/Europe, avec un focus sur ton besoin : 800 m², autonomie réelle, installation sans fil, obstacles, pente, bordures et fiabilité de navigation. Les panneaux solaires rendent la consommation secondaire : le score pondère donc peu l'énergie.
+        </p>
+        <div class="summary-grid">
+          <div class="metric"><strong id="modelCount">0</strong><span>modèles recensés</span></div>
+          <div class="metric"><strong>800 m²</strong><span>surface cible</span></div>
+          <div class="metric"><strong>2x</strong><span>tontes par semaine</span></div>
+          <div class="metric"><strong>Sans fil</strong><span>fortement recommandé</span></div>
+        </div>
+      </div>
+      <aside class="panel">
+        <h2>Verdict rapide</h2>
+        <div class="verdict">
+          <div class="verdict-item">
+            <div class="rank">Meilleur rapport techno/prix</div>
+            <h3>ECOVACS GOAT O1200 LiDAR PRO</h3>
+            <p>Ton prix annoncé à 684 € est très agressif pour 1200 m², LiDAR + caméra, sans fil, pente 45 %, coupe-bordure. À confirmer : disponibilité, SAV et conditions exactes du vendeur.</p>
+          </div>
+          <div class="verdict-item">
+            <div class="rank">Choix simple et propre</div>
+            <h3>Navimow i2 LiDAR i208/i215</h3>
+            <p>Très bon équilibre si tu veux éviter antenne RTK et fil, avec une app mature et garage inclus selon offre. L'i208 suffit juste, l'i215 donne plus de marge.</p>
+          </div>
+          <div class="verdict-item">
+            <div class="rank">Terrain difficile / pentes</div>
+            <h3>Mammotion LUBA mini 2 AWD 1000</h3>
+            <p>Le plus rassurant si ton terrain est pentu, irrégulier ou glissant grâce à l'AWD. Plus cher, mais très robuste pour 800 m².</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="filter-bar">
+      <div class="filters">
+        <label>Recherche
+          <input id="search" type="search" placeholder="Marque, modèle, techno..." />
+        </label>
+        <label>Budget max
+          <select id="budget">
+            <option value="99999">Tous</option>
+            <option value="700">≤ 700 €</option>
+            <option value="1000">≤ 1000 €</option>
+            <option value="1500">≤ 1500 €</option>
+            <option value="2500">≤ 2500 €</option>
+          </select>
+        </label>
+        <label>Surface mini
+          <select id="surface">
+            <option value="0">Toutes</option>
+            <option value="800" selected>≥ 800 m²</option>
+            <option value="1000">≥ 1000 m²</option>
+            <option value="1500">≥ 1500 m²</option>
+            <option value="3000">≥ 3000 m²</option>
+          </select>
+        </label>
+        <label>Installation
+          <select id="boundary">
+            <option value="all">Toutes</option>
+            <option value="wireless_any">Tous les sans-fil</option>
+            <option value="wireless_no_antenna">Sans fil ni antenne</option>
+            <option value="wireless_with_antenna">Sans fil avec antenne/RTK</option>
+            <option value="wire">Avec fil périphérique</option>
+            <option value="optional">Sans fil optionnel</option>
+          </select>
+        </label>
+        <label>Pente mini
+          <select id="slope">
+            <option value="0">Toutes</option>
+            <option value="35">≥ 35 %</option>
+            <option value="45">≥ 45 %</option>
+            <option value="60">≥ 60 %</option>
+          </select>
+        </label>
+        <label>Tri
+          <select id="sort">
+            <option value="score">Score 800 m²</option>
+            <option value="price">Prix croissant</option>
+            <option value="surface">Surface décroissante</option>
+            <option value="brand">Marque</option>
+          </select>
+        </label>
+      </div>
+      <div class="tabs" id="tabs"></div>
+    </section>
+
+    <section class="section">
+      <h2>Top modèles pour ton cas</h2>
+      <div class="grid" id="topCards"></div>
+    </section>
+
+    <section class="section cards-2">
+      <div class="card">
+        <h2>Critères vraiment importants pour 800 m²</h2>
+        <ul>
+          <li><strong>Marge de surface :</strong> vise 1000 à 1500 m² si tu as des zones séparées, passages étroits ou beaucoup d'obstacles. Un robot 800 m² peut suffire, mais il travaillera plus souvent.</li>
+          <li><strong>Sans fil périphérique :</strong> recommandé si tu veux éviter une installation longue et fragile. Le filtre distingue maintenant les robots sans fil ni antenne apparente (LiDAR, vision, NetRTK intégré, EyePilot) de ceux qui restent sans fil périphérique mais dépendent davantage d'une antenne, station RTK, service GNSS ou bonne visibilité ciel.</li>
+          <li><strong>Bordures :</strong> les robots sans coupe déportée laissent souvent une bande à reprendre. GOAT O1200, Kress EyePilot, certains Mammotion et Worx Vision sont meilleurs sur ce point.</li>
+          <li><strong>Pente et terrain :</strong> si pente forte, terrain bosselé ou humide, l'AWD Mammotion est un vrai plus. Sinon, Navimow/GOAT suffisent souvent.</li>
+          <li><strong>Conso :</strong> faible poids dans le score car tu prévois des panneaux solaires ; la fiabilité de navigation et le temps gagné priment.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Lecture des scores</h2>
+        <p>
+          Le score favorise : compatibilité 800 m² avec marge, sans-fil, LiDAR/vision/RTK, prix, pente, coupe-bordure, disponibilité et simplicité. Le filtre d'installation sépare désormais "tous les sans-fil", "sans fil ni antenne", "sans fil avec antenne/RTK", "sans fil optionnel" et "filaire".
+        </p>
+        <p class="note">
+          Prix et disponibilité changent vite selon promotions, revendeurs, bundles garage/4G et millésimes. La page distingue les fiches vérifiées par URL fournie ou site fabricant des références à confirmer chez revendeur.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Catalogue filtrable</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-key="score">Score</th>
+              <th data-key="brand">Marque</th>
+              <th data-key="model">Modèle</th>
+              <th data-key="price">Prix indicatif</th>
+              <th data-key="surface">Surface</th>
+              <th data-key="boundary">Installation</th>
+              <th data-key="navigation">Navigation</th>
+              <th data-key="slope">Pente</th>
+              <th>Avantages</th>
+              <th>Inconvénients</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="modelRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="footer">
+      <p><strong>Note d'exhaustivité :</strong> le marché change en permanence et les références diffèrent selon pays/revendeurs. Cette page recense les principales gammes grand public/prosumer disponibles ou fréquemment vendues en Europe en 2026, en incluant les modèles à fil encore présents. Avant achat, vérifie la disponibilité France, la garantie, les consommables, le SAV local, et si le prix inclut garage, antenne RTK, module 4G ou abonnement.</p>
+      <p class="mono">Fichier autonome généré localement - aucune donnée n'est envoyée par cette page.</p>
+    </section>
+  </div>
+
+  <script>
+    const models = [
+      {
+        brand: "ECOVACS", model: "GOAT O1200 LiDAR PRO", price: 684, surface: 1200, boundary: "wireless",
+        navigation: "Double LiDAR + caméra IA", slope: 45, noise: 61, width: 22, category: "shortlist", confidence: "vérifié",
+        source: "https://www.truffaut.com/robot-tondeuse-goat-1200-lidar-pro-1200m-1125159.html",
+        pros: ["Prix très compétitif si 684 € confirmé", "Sans fil périphérique", "Coupe-bordure TruEdge", "Recharge rapide", "Bonne marge pour 800 m²"],
+        cons: ["Disponibilité Truffaut variable", "SAV/stock à confirmer selon vendeur", "Coupe-bordure plus bruyant que tonte"]
+      },
+      {
+        brand: "Navimow", model: "i2 LiDAR i208", price: 999, surface: 800, boundary: "wireless",
+        navigation: "Double LiDAR + vision", slope: 45, noise: 59, width: 20, category: "shortlist", confidence: "vérifié",
+        source: "https://fr.navimow.com/products/navimow-i2-lidar-robot-lawn-mower",
+        pros: ["Pas de fil ni antenne", "Cartographie rapide", "Garage offert selon promotion", "App mature"],
+        cons: ["Surface juste pour 800 m² si jardin complexe", "Prix plus haut que GOAT à promo équivalente"]
+      },
+      {
+        brand: "Navimow", model: "i2 LiDAR i215", price: 1199, surface: 1500, boundary: "wireless",
+        navigation: "Double LiDAR + vision", slope: 45, noise: 59, width: 20, category: "shortlist", confidence: "vérifié",
+        source: "https://fr.navimow.com/products/navimow-i2-lidar-robot-lawn-mower",
+        pros: ["Marge confortable pour 800 m²", "Pas d'antenne RTK", "Bonne autonomie par charge", "Simple à installer"],
+        cons: ["Plus cher", "Pas AWD pour terrains très difficiles"]
+      },
+      {
+        brand: "Mammotion", model: "LUBA mini 2 AWD 1000", price: 1399, surface: 1000, boundary: "wireless",
+        navigation: "Vision IA + NetRTK", slope: 80, noise: 58, width: 20, category: "shortlist", confidence: "vérifié",
+        source: "https://fr.mammotion.com/products/robot-tondeuse-luba-mini-2-awd-1000",
+        pros: ["Transmission intégrale", "Pentes jusqu'à 80 %", "Très robuste", "Bon choix terrain compliqué"],
+        cons: ["Budget élevé", "Écosystème plus technique", "À vérifier si NetRTK couvre parfaitement ton adresse"]
+      },
+      {
+        brand: "Mammotion", model: "LUBA mini AWD LiDAR 1500", price: 1499, surface: 1500, boundary: "wireless",
+        navigation: "LiDAR + vision/RTK selon version", slope: 80, noise: 58, width: 20, category: "shortlist", confidence: "à confirmer",
+        source: "https://agrithom-robot.eu/produit/mammotion-luba-mini-awd-lidar-1500/",
+        pros: ["Marge 1500 m²", "AWD très rassurant", "Très bon sur pente et terrain humide"],
+        cons: ["Prix plus haut", "Fiche revendeur à revérifier", "Peut être surdimensionné si terrain simple"]
+      },
+      {
+        brand: "Mammotion", model: "LUBA mini 2 AWD 1500", price: 1599, surface: 1500, boundary: "wireless",
+        navigation: "Vision IA + NetRTK", slope: 80, noise: 58, width: 20, category: "premium", confidence: "vérifié gamme",
+        source: "https://fr.mammotion.com/collections/all",
+        pros: ["Très grande marge", "AWD", "Adapté multi-zones et pentes"],
+        cons: ["Cher pour 800 m²", "À choisir surtout si terrain exigeant"]
+      },
+      {
+        brand: "Mammotion", model: "YUKA mini 2 800 LiDAR", price: 1099, surface: 800, boundary: "wireless",
+        navigation: "LiDAR + vision", slope: 45, noise: 59, width: 19, category: "wireless", confidence: "vérifié gamme",
+        source: "https://fr.mammotion.com/collections/all",
+        pros: ["Sans fil", "Format compact", "Bon candidat si terrain simple"],
+        cons: ["Surface sans marge", "Moins fort que LUBA sur pente"]
+      },
+      {
+        brand: "Mammotion", model: "YUKA mini 2 1000", price: 1199, surface: 1000, boundary: "wireless",
+        navigation: "Vision/RTK selon version", slope: 45, noise: 59, width: 19, category: "wireless", confidence: "vérifié gamme",
+        source: "https://fr.mammotion.com/collections/all",
+        pros: ["Marge correcte", "Plus compact et moins cher que LUBA", "Sans fil"],
+        cons: ["Moins adapté aux gros reliefs", "Détails de version à vérifier"]
+      },
+      {
+        brand: "Mammotion", model: "YUKA 1000", price: 1299, surface: 1000, boundary: "wireless",
+        navigation: "RTK + vision", slope: 45, noise: 60, width: 32, category: "wireless", confidence: "vérifié gamme",
+        source: "https://fr.mammotion.com/collections/all",
+        pros: ["Largeur de coupe élevée", "Ramassage/leaf collection selon pack", "Bonne marge"],
+        cons: ["Plus encombrant", "Antenne/service à vérifier selon version"]
+      },
+      {
+        brand: "Mammotion", model: "YUKA 2000", price: 1699, surface: 2000, boundary: "wireless",
+        navigation: "RTK + vision", slope: 45, noise: 60, width: 32, category: "premium", confidence: "vérifié gamme",
+        source: "https://fr.mammotion.com/collections/all",
+        pros: ["Très grosse marge", "Rapide sur grandes zones", "Fonctions avancées"],
+        cons: ["Surdimensionné pour 800 m²", "Prix élevé"]
+      },
+      {
+        brand: "Mammotion", model: "LUBA 3 AWD 1500", price: 2499, surface: 1500, boundary: "wireless",
+        navigation: "RTK + vision IA", slope: 80, noise: 58, width: 40, category: "premium", confidence: "vérifié gamme",
+        source: "https://fr.mammotion.com/collections/all",
+        pros: ["Très haut de gamme", "AWD", "Coupe large", "Très fort sur pentes"],
+        cons: ["Beaucoup trop cher pour besoin simple", "Surdimensionné"]
+      },
+      {
+        brand: "Dreame", model: "A1", price: 1499, surface: 2000, boundary: "wireless",
+        navigation: "LiDAR OmniSense", slope: 45, noise: 59, width: 22, category: "wireless", confidence: "à confirmer",
+        source: "https://fr.dreametech.com/",
+        pros: ["Sans fil sans antenne", "Très bonne cartographie LiDAR", "Surface confortable"],
+        cons: ["Prix plus élevé", "Disponibilité France selon période", "Bordures à vérifier"]
+      },
+      {
+        brand: "Dreame", model: "A2", price: 1999, surface: 3000, boundary: "wireless",
+        navigation: "LiDAR + caméra IA", slope: 50, noise: 59, width: 22, category: "premium", confidence: "à confirmer",
+        source: "https://fr.dreametech.com/",
+        pros: ["Navigation très avancée", "Grosse marge", "Bon évitement d'obstacles"],
+        cons: ["Surdimensionné", "Cher", "Disponibilité/prix à vérifier"]
+      },
+      {
+        brand: "Kress", model: "EyePilot KR261E", price: 2199, surface: 1000, boundary: "wireless",
+        navigation: "RTKn + vision EyePilot", slope: 40, noise: 58, width: 20, category: "premium", confidence: "vérifié",
+        source: "https://www.kress.com/fr-fr/robot-tondeuse/",
+        pros: ["Sans antenne additionnelle", "Très bon sur bordures ZeroTrim", "4x4 selon version", "Connectivité intégrée"],
+        cons: ["Prix élevé", "Réseau revendeur", "Surface journalière plutôt que surface jardin affichée"]
+      },
+      {
+        brand: "Kress", model: "EyePilot KR261ES 4G", price: 2399, surface: 1000, boundary: "wireless",
+        navigation: "RTKn + vision + 4G", slope: 40, noise: 58, width: 20, category: "premium", confidence: "vérifié",
+        source: "https://www.kress.com/fr-fr/robot-tondeuse/",
+        pros: ["4G incluse", "Bordures très propres", "Bonne précision sans infrastructure visible"],
+        cons: ["Très cher pour 800 m²", "À comparer avec Mammotion/Navimow moins chers"]
+      },
+      {
+        brand: "Husqvarna", model: "Automower 310E NERA", price: 1799, surface: 1000, boundary: "optional",
+        navigation: "Fil ou EPOS sans fil optionnel", slope: 30, noise: 58, width: 22, category: "optional", confidence: "à confirmer",
+        source: "https://www.husqvarna.com/fr/robots-tondeuses/",
+        pros: ["Marque très fiable", "Écosystème mature", "Option sans fil EPOS"],
+        cons: ["Sans fil souvent via accessoire", "Prix total peut grimper", "Pente limitée vs AWD"]
+      },
+      {
+        brand: "Husqvarna", model: "Automower 405X", price: 1499, surface: 600, boundary: "wire",
+        navigation: "Fil + GPS assist", slope: 40, noise: 61, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.husqvarna.com/fr/robots-tondeuses/",
+        pros: ["Qualité Husqvarna", "Connectivité X-Line", "Fiable"],
+        cons: ["Surface insuffisante pour 800 m²", "Fil périphérique"]
+      },
+      {
+        brand: "Husqvarna", model: "Automower 415X", price: 1999, surface: 1500, boundary: "wire",
+        navigation: "Fil + GPS assist", slope: 40, noise: 62, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.husqvarna.com/fr/robots-tondeuses/",
+        pros: ["Très fiable", "Marge 1500 m²", "Bonne app"],
+        cons: ["Fil périphérique", "Prix élevé face aux sans-fil récents"]
+      },
+      {
+        brand: "Husqvarna", model: "Automower 430X NERA", price: 3299, surface: 3200, boundary: "optional",
+        navigation: "EPOS sans fil optionnel", slope: 50, noise: 58, width: 24, category: "premium", confidence: "à confirmer",
+        source: "https://www.husqvarna.com/fr/robots-tondeuses/",
+        pros: ["Référence premium", "Très grande marge", "Option sans fil fiable"],
+        cons: ["Très surdimensionné", "Coût total élevé avec EPOS"]
+      },
+      {
+        brand: "Husqvarna", model: "Automower 320 NERA", price: 2699, surface: 2200, boundary: "optional",
+        navigation: "Fil ou EPOS", slope: 50, noise: 58, width: 24, category: "premium", confidence: "à confirmer",
+        source: "https://www.husqvarna.com/fr/robots-tondeuses/",
+        pros: ["Solide et évolutif", "Option sans fil", "Bonne pente"],
+        cons: ["Cher", "Accessoires EPOS à budgéter"]
+      },
+      {
+        brand: "Gardena", model: "SILENO life 1000", price: 1099, surface: 1000, boundary: "wire",
+        navigation: "Fil périphérique", slope: 35, noise: 57, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.gardena.com/fr/",
+        pros: ["Silencieux", "Bon rapport prix/marque", "Marge correcte"],
+        cons: ["Fil périphérique", "Navigation moins intelligente", "Peu d'intérêt si tu veux sans fil"]
+      },
+      {
+        brand: "Gardena", model: "smart SILENO life 1000", price: 1299, surface: 1000, boundary: "wire",
+        navigation: "Fil + smart Gateway", slope: 35, noise: 57, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.gardena.com/fr/",
+        pros: ["Écosystème Gardena smart", "Silencieux", "Simple"],
+        cons: ["Fil", "Prix proche de sans-fil récents"]
+      },
+      {
+        brand: "Gardena", model: "SILENO life 1250", price: 1399, surface: 1250, boundary: "wire",
+        navigation: "Fil périphérique", slope: 35, noise: 57, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.gardena.com/fr/",
+        pros: ["Bonne marge", "Très silencieux", "Marque fiable"],
+        cons: ["Installation filaire", "Pas de cartographie moderne"]
+      },
+      {
+        brand: "Worx", model: "Landroid Vision M800", price: 1399, surface: 800, boundary: "wireless",
+        navigation: "Vision IA", slope: 30, noise: 59, width: 19, category: "wireless", confidence: "à confirmer",
+        source: "https://eu.worx.com/fr/",
+        pros: ["Sans fil", "Pas d'antenne", "Bonne idée si jardin simple et bordures nettes"],
+        cons: ["Surface juste", "La vision dépend des limites visuelles", "Pente modeste"]
+      },
+      {
+        brand: "Worx", model: "Landroid Vision L1300", price: 1799, surface: 1300, boundary: "wireless",
+        navigation: "Vision IA", slope: 30, noise: 59, width: 22, category: "wireless", confidence: "à confirmer",
+        source: "https://eu.worx.com/fr/",
+        pros: ["Marge confortable", "Sans fil", "Écosystème accessoires Worx"],
+        cons: ["Moins précis que LiDAR/RTK en limites complexes", "Pente limitée"]
+      },
+      {
+        brand: "Worx", model: "Landroid L1000 WR147E.1", price: 999, surface: 1000, boundary: "wire",
+        navigation: "Fil + options ACS/FI", slope: 35, noise: 63, width: 20, category: "wire",
+        confidence: "à confirmer", source: "https://eu.worx.com/fr/",
+        pros: ["Prix souvent agressif", "Accessoires nombreux", "Marge 1000 m²"],
+        cons: ["Fil périphérique", "Options payantes", "Moins autonome qu'un LiDAR"]
+      },
+      {
+        brand: "Worx", model: "Landroid M700 WR167E", price: 799, surface: 700, boundary: "wire",
+        navigation: "Fil périphérique", slope: 35, noise: 63, width: 18, category: "wire", confidence: "à confirmer",
+        source: "https://eu.worx.com/fr/",
+        pros: ["Prix", "Compact", "Pièces faciles à trouver"],
+        cons: ["Surface insuffisante", "Fil", "À éviter pour 800 m² sauf pelouse très simple"]
+      },
+      {
+        brand: "STIHL", model: "iMOW 5", price: 1999, surface: 1500, boundary: "wire",
+        navigation: "Fil + app", slope: 40, noise: 61, width: 28, category: "wire", confidence: "à confirmer",
+        source: "https://www.stihl.fr/fr/c/robot-tondeuse-98104",
+        pros: ["Réseau revendeurs solide", "Coupe large", "Bonne qualité perçue"],
+        cons: ["Fil", "Prix premium", "Moins moderne qu'un sans-fil pour installation"]
+      },
+      {
+        brand: "STIHL", model: "iMOW 5 EVO", price: 2499, surface: 1500, boundary: "wire",
+        navigation: "Fil + connectivité EVO", slope: 45, noise: 61, width: 28, category: "wire", confidence: "à confirmer",
+        source: "https://www.stihl.fr/fr/c/robot-tondeuse-98104",
+        pros: ["Connectivité", "Pente 45 %", "SAV revendeur"],
+        cons: ["Cher", "Fil périphérique obligatoire"]
+      },
+      {
+        brand: "STIGA", model: "A 750", price: 1799, surface: 750, boundary: "wireless",
+        navigation: "RTK AGS", slope: 45, noise: 59, width: 18, category: "wireless", confidence: "à confirmer",
+        source: "https://www.stiga.com/fr/",
+        pros: ["Sans fil", "Marque européenne", "Navigation prédictive AGS"],
+        cons: ["Surface juste/sous-dimensionnée", "Abonnement/connectivité à vérifier"]
+      },
+      {
+        brand: "STIGA", model: "A 1000", price: 2199, surface: 1000, boundary: "wireless",
+        navigation: "RTK AGS", slope: 45, noise: 59, width: 18, category: "wireless", confidence: "à confirmer",
+        source: "https://www.stiga.com/fr/",
+        pros: ["Marge correcte", "Sans fil", "Bon support revendeur"],
+        cons: ["Prix élevé", "Dépendance RTK/ciel", "Abonnement possible selon offre"]
+      },
+      {
+        brand: "STIGA", model: "A 1500", price: 2599, surface: 1500, boundary: "wireless",
+        navigation: "RTK AGS", slope: 45, noise: 59, width: 18, category: "premium", confidence: "à confirmer",
+        source: "https://www.stiga.com/fr/",
+        pros: ["Marge confortable", "Sans fil", "Bonne marque"],
+        cons: ["Cher pour 800 m²", "À comparer à Mammotion/GOAT/Navimow"]
+      },
+      {
+        brand: "Bosch", model: "Indego M+ 700", price: 899, surface: 700, boundary: "wire",
+        navigation: "LogiCut + fil", slope: 27, noise: 63, width: 19, category: "wire", confidence: "à confirmer",
+        source: "https://www.bosch-diy.com/fr/fr/",
+        pros: ["Tonte logique", "Prix parfois intéressant", "Marque connue"],
+        cons: ["Surface insuffisante", "Fil", "Pente limitée"]
+      },
+      {
+        brand: "Bosch", model: "Indego S+ 500", price: 749, surface: 500, boundary: "wire",
+        navigation: "LogiCut + fil", slope: 27, noise: 63, width: 19, category: "wire", confidence: "à confirmer",
+        source: "https://www.bosch-diy.com/fr/fr/",
+        pros: ["Compact", "Tonte organisée", "Prix"],
+        cons: ["Trop petit pour 800 m²", "Fil", "Pas adapté au besoin"]
+      },
+      {
+        brand: "Ambrogio", model: "Twenty Elite", price: 1399, surface: 1000, boundary: "wire",
+        navigation: "Fil périphérique", slope: 45, noise: 59, width: 18, category: "wire", confidence: "à confirmer",
+        source: "https://www.ambrogiorobot.com/",
+        pros: ["Compact", "Bonne pente", "Fabricant spécialisé"],
+        cons: ["Fil", "Distribution/SAV selon revendeur", "Moins simple qu'un sans-fil"]
+      },
+      {
+        brand: "Ambrogio", model: "Twenty ZR", price: 1799, surface: 1000, boundary: "wireless",
+        navigation: "Radar/capteurs gazon sans fil", slope: 45, noise: 59, width: 18, category: "wireless", confidence: "à confirmer",
+        source: "https://www.ambrogiorobot.com/",
+        pros: ["Sans fil", "Compact", "Pas d'antenne RTK"],
+        cons: ["Dépend fortement de la lisibilité herbe/bordures", "Moins courant en France"]
+      },
+      {
+        brand: "Ambrogio", model: "4.0 Basic", price: 1999, surface: 2200, boundary: "wire",
+        navigation: "Fil périphérique", slope: 45, noise: 59, width: 25, category: "wire", confidence: "à confirmer",
+        source: "https://www.ambrogiorobot.com/",
+        pros: ["Robuste", "Grande marge", "Modulaire"],
+        cons: ["Cher", "Fil", "Surdimensionné"]
+      },
+      {
+        brand: "Robomow", model: "RK1000", price: 1199, surface: 1000, boundary: "wire",
+        navigation: "Fil périphérique", slope: 45, noise: 60, width: 21, category: "wire", confidence: "vérifié gamme",
+        source: "https://www.robomow.com/fr-FR/",
+        pros: ["Coupe proche des bordures", "Bonne pente", "Carter flottant"],
+        cons: ["Fil", "Gamme plus traditionnelle", "Disponibilité variable"]
+      },
+      {
+        brand: "Robomow", model: "RK1500", price: 1499, surface: 1500, boundary: "wire",
+        navigation: "Fil périphérique", slope: 45, noise: 60, width: 21, category: "wire", confidence: "vérifié gamme",
+        source: "https://www.robomow.com/fr-FR/",
+        pros: ["Marge confortable", "Bordures meilleures que beaucoup de filaires", "Terrain irrégulier"],
+        cons: ["Fil", "Moins smart que LiDAR/RTK"]
+      },
+      {
+        brand: "Robomow", model: "RK2000", price: 1799, surface: 2000, boundary: "wire",
+        navigation: "Fil périphérique", slope: 45, noise: 60, width: 21, category: "wire", confidence: "vérifié gamme",
+        source: "https://www.robomow.com/fr-FR/",
+        pros: ["Grande marge", "Bonne coupe", "Robuste"],
+        cons: ["Surdimensionné", "Fil", "Prix face aux sans-fil"]
+      },
+      {
+        brand: "Honda", model: "Miimo HRM 1000", price: 1499, surface: 1000, boundary: "wire",
+        navigation: "Fil périphérique", slope: 45, noise: 58, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.honda.fr/",
+        pros: ["Marque fiable", "Réseau revendeur", "Marge correcte"],
+        cons: ["Fil", "Prix premium", "Fonctions moins modernes"]
+      },
+      {
+        brand: "Honda", model: "Miimo HRM 1500", price: 1999, surface: 1500, boundary: "wire",
+        navigation: "Fil périphérique", slope: 45, noise: 58, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.honda.fr/",
+        pros: ["Très fiable", "Bonne marge", "SAV Honda"],
+        cons: ["Fil", "Cher", "Moins attractif face aux sans-fil"]
+      },
+      {
+        brand: "Segway Navimow", model: "i108E", price: 999, surface: 800, boundary: "wireless",
+        navigation: "EFLS RTK + vision", slope: 30, noise: 58, width: 18, category: "wireless", confidence: "à confirmer",
+        source: "https://fr.navimow.com/",
+        pros: ["Sans fil", "App reconnue", "Bon prix selon promos"],
+        cons: ["Surface juste", "Antenne RTK selon installation", "Ancienne génération vs i2 LiDAR"]
+      },
+      {
+        brand: "Segway Navimow", model: "H800E", price: 1299, surface: 800, boundary: "wireless",
+        navigation: "EFLS RTK + capteurs", slope: 45, noise: 54, width: 21, category: "wireless", confidence: "à confirmer",
+        source: "https://fr.navimow.com/",
+        pros: ["Silencieux", "Sans fil", "Bonne pente"],
+        cons: ["Ancienne génération", "Surface juste", "Antenne/visibilité ciel"]
+      },
+      {
+        brand: "Segway Navimow", model: "H1500E", price: 1699, surface: 1500, boundary: "wireless",
+        navigation: "EFLS RTK + capteurs", slope: 45, noise: 54, width: 21, category: "wireless", confidence: "à confirmer",
+        source: "https://fr.navimow.com/",
+        pros: ["Marge confortable", "Très silencieux", "Écosystème éprouvé"],
+        cons: ["Ancienne génération", "RTK plus sensible que LiDAR sous arbres"]
+      },
+      {
+        brand: "Sunseeker", model: "X3", price: 1199, surface: 800, boundary: "wireless",
+        navigation: "RTK + vision", slope: 30, noise: 59, width: 20, category: "wireless", confidence: "à confirmer",
+        source: "https://sunseekertools.com/",
+        pros: ["Sans fil", "Prix compétitif selon revendeur", "Vision + RTK"],
+        cons: ["Distribution France à vérifier", "Surface juste", "SAV à valider"]
+      },
+      {
+        brand: "Sunseeker", model: "X5", price: 1599, surface: 2000, boundary: "wireless",
+        navigation: "RTK + vision", slope: 35, noise: 59, width: 22, category: "wireless", confidence: "à confirmer",
+        source: "https://sunseekertools.com/",
+        pros: ["Très grosse marge", "Sans fil", "Bon rapport surface/prix"],
+        cons: ["Disponibilité/SAV à vérifier", "Moins connu que Navimow/Mammotion"]
+      },
+      {
+        brand: "Eufy", model: "Robot Lawn Mower E15", price: 1499, surface: 800, boundary: "wireless",
+        navigation: "Vision IA", slope: 40, noise: 60, width: 20, category: "wireless", confidence: "à confirmer",
+        source: "https://www.eufy.com/",
+        pros: ["Sans fil ni antenne", "Marque grand public", "Installation simple annoncée"],
+        cons: ["Nouvelle gamme", "Retour terrain limité", "Surface juste"]
+      },
+      {
+        brand: "Eufy", model: "Robot Lawn Mower E18", price: 1799, surface: 1200, boundary: "wireless",
+        navigation: "Vision IA", slope: 40, noise: 60, width: 20, category: "wireless", confidence: "à confirmer",
+        source: "https://www.eufy.com/",
+        pros: ["Marge correcte", "Sans fil", "Installation simple"],
+        cons: ["Nouvelle gamme", "Prix à confirmer France", "Bordures/obstacles à valider"]
+      },
+      {
+        brand: "ANTHBOT", model: "Genie 1000", price: 1299, surface: 1000, boundary: "wireless",
+        navigation: "RTK + vision", slope: 45, noise: 60, width: 20, category: "wireless", confidence: "à confirmer",
+        source: "https://www.anthbot.com/",
+        pros: ["Sans fil", "Prix souvent agressif", "Marge 1000 m²"],
+        cons: ["Marque moins installée", "SAV France à vérifier", "Disponibilité variable"]
+      },
+      {
+        brand: "Greenworks", model: "Optimow 10", price: 999, surface: 1000, boundary: "wire",
+        navigation: "Fil périphérique", slope: 35, noise: 60, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.greenworkstools.eu/",
+        pros: ["Prix correct", "Marge 1000 m²", "Simple"],
+        cons: ["Fil", "Moins smart", "SAV selon distributeur"]
+      },
+      {
+        brand: "Greenworks", model: "Optimow 15", price: 1299, surface: 1500, boundary: "wire",
+        navigation: "Fil périphérique", slope: 35, noise: 60, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.greenworkstools.eu/",
+        pros: ["Bonne marge", "Prix raisonnable", "Simple"],
+        cons: ["Fil", "Peu d'avantages face aux sans-fil récents"]
+      },
+      {
+        brand: "AL-KO", model: "Robolinho 1150 W", price: 1099, surface: 1200, boundary: "wire",
+        navigation: "Fil périphérique", slope: 45, noise: 60, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.al-ko.com/",
+        pros: ["Marge correcte", "Pente 45 %", "Marque jardin connue"],
+        cons: ["Fil", "Navigation traditionnelle", "Installation plus longue"]
+      },
+      {
+        brand: "AL-KO", model: "Robolinho 1200 W", price: 1299, surface: 1200, boundary: "wire",
+        navigation: "Fil périphérique", slope: 45, noise: 60, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.al-ko.com/",
+        pros: ["Marge 1200 m²", "Bonne pente", "Connectivité"],
+        cons: ["Fil", "Prix proche du sans-fil"]
+      },
+      {
+        brand: "AL-KO", model: "Robolinho 2000 W", price: 1699, surface: 2000, boundary: "wire",
+        navigation: "Fil périphérique", slope: 45, noise: 60, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.al-ko.com/",
+        pros: ["Très grosse marge", "Pente", "Marque établie"],
+        cons: ["Surdimensionné", "Fil", "Peu pertinent face aux sans-fil"]
+      },
+      {
+        brand: "Einhell", model: "FREELEXO 900 LCD BT", price: 699, surface: 900, boundary: "wire",
+        navigation: "Fil périphérique", slope: 35, noise: 59, width: 18, category: "budget", confidence: "à confirmer",
+        source: "https://www.einhell.fr/",
+        pros: ["Budget serré", "Surface suffisante", "Batteries Power X-Change selon version"],
+        cons: ["Fil", "Moins premium", "Bordures et app plus basiques"]
+      },
+      {
+        brand: "Einhell", model: "FREELEXO 1200 LCD BT", price: 849, surface: 1200, boundary: "wire",
+        navigation: "Fil périphérique", slope: 35, noise: 59, width: 18, category: "budget", confidence: "à confirmer",
+        source: "https://www.einhell.fr/",
+        pros: ["Prix bas", "Marge correcte", "Bon si budget prioritaire"],
+        cons: ["Fil", "Moins autonome", "Qualité perçue inférieure aux premium"]
+      },
+      {
+        brand: "Yard Force", model: "SA900ECO", price: 699, surface: 900, boundary: "wire",
+        navigation: "Fil périphérique", slope: 40, noise: 67, width: 18, category: "budget", confidence: "à confirmer",
+        source: "https://www.yardforce.eu/",
+        pros: ["Prix", "Surface suffisante", "Simple"],
+        cons: ["Fil", "Plus bruyant", "App/fonctions limitées"]
+      },
+      {
+        brand: "Cramer", model: "RM1000", price: 1199, surface: 1000, boundary: "wire",
+        navigation: "Fil périphérique", slope: 35, noise: 58, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.cramertools.com/",
+        pros: ["Marge correcte", "Marque outillage pro", "Silencieux"],
+        cons: ["Fil", "Distribution grand public plus limitée"]
+      },
+      {
+        brand: "Cramer", model: "RM1500", price: 1499, surface: 1500, boundary: "wire",
+        navigation: "Fil périphérique", slope: 35, noise: 58, width: 22, category: "wire", confidence: "à confirmer",
+        source: "https://www.cramertools.com/",
+        pros: ["Bonne marge", "Construction sérieuse", "Silencieux"],
+        cons: ["Fil", "Prix proche de sans-fil"]
+      },
+      {
+        brand: "Yarbo", model: "Lawn Mower Module", price: 4999, surface: 24000, boundary: "wireless",
+        navigation: "RTK + vision modulaire", slope: 70, noise: 60, width: 50, category: "premium", confidence: "à confirmer",
+        source: "https://www.yarbo.com/",
+        pros: ["Robot modulaire multi-saisons", "Très grandes surfaces", "Très robuste"],
+        cons: ["Totalement surdimensionné", "Très cher", "Peu rationnel pour 800 m²"]
+      }
+    ];
+
+    const categoryLabels = {
+      all: "Tous",
+      shortlist: "Shortlist 800 m²",
+      wireless: "Sans fil",
+      premium: "Premium",
+      budget: "Budget",
+      wire: "Avec fil",
+      optional: "Sans fil optionnel"
+    };
+
+    let activeCategory = "all";
+    let tableSort = "score";
+
+    function boundaryLabel(value) {
+      if (value === "wireless") return "Sans fil";
+      if (value === "wire") return "Fil périphérique";
+      if (value === "optional") return "Sans fil optionnel";
+      return value;
+    }
+
+    function wirelessProfile(m) {
+      if (m.boundary !== "wireless") return m.boundary;
+
+      const haystack = `${m.brand} ${m.model} ${m.navigation} ${m.pros.join(" ")} ${m.cons.join(" ")}`;
+      const noAntennaSignals = /LiDAR|Vision IA|Vision\/RTK selon version|OmniSense|EyePilot|NetRTK|Sans antenne|sans antenne|sans matériel additionnel|Sans fil ni antenne|Radar\/capteurs|Vision IA/i;
+      const externalAntennaSignals = /EFLS|EPOS|AGS|RTK \+ vision|station RTK|antenne\/service|visibilité ciel|GNSS/i;
+
+      if (noAntennaSignals.test(haystack) && !/EFLS|EPOS|AGS|antenne\/service|station RTK/i.test(haystack)) {
+        return "wireless_no_antenna";
+      }
+
+      if (externalAntennaSignals.test(haystack)) {
+        return "wireless_with_antenna";
+      }
+
+      return "wireless_any";
+    }
+
+    function installationLabel(m) {
+      const profile = wirelessProfile(m);
+      if (profile === "wireless_no_antenna") return "Sans fil ni antenne";
+      if (profile === "wireless_with_antenna") return "Sans fil avec antenne/RTK";
+      return boundaryLabel(m.boundary);
+    }
+
+    function matchesBoundaryFilter(m, selected) {
+      if (selected === "all") return true;
+      if (selected === "wireless_any") return m.boundary === "wireless";
+      if (selected === "wireless_no_antenna" || selected === "wireless_with_antenna") {
+        return wirelessProfile(m) === selected;
+      }
+      return m.boundary === selected;
+    }
+
+    function formatPrice(value) {
+      if (!value) return "n.c.";
+      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(value);
+    }
+
+    function scoreModel(m) {
+      let score = 0;
+      if (m.surface >= 800) score += 18;
+      if (m.surface >= 1000) score += 12;
+      if (m.surface >= 1200 && m.surface <= 2000) score += 8;
+      if (m.surface > 3000) score -= 6;
+      if (m.boundary === "wireless") score += 24;
+      if (m.boundary === "optional") score += 12;
+      if (/LiDAR|vision|RTK|EPOS|EyePilot|EFLS|OmniSense/i.test(m.navigation)) score += 12;
+      if (/LiDAR/i.test(m.navigation)) score += 5;
+      if (m.slope >= 45) score += 8;
+      if (m.slope >= 70) score += 4;
+      if (m.price <= 700) score += 18;
+      else if (m.price <= 1000) score += 14;
+      else if (m.price <= 1500) score += 9;
+      else if (m.price <= 2200) score += 3;
+      else score -= 5;
+      if (/bord|ZeroTrim|TruEdge|déportée|bords/i.test(`${m.pros.join(" ")} ${m.cons.join(" ")}`)) score += 5;
+      if (m.surface < 800) score -= 30;
+      if (m.category === "shortlist") score += 8;
+      if (m.confidence.includes("vérifié")) score += 3;
+      return Math.max(0, Math.min(100, Math.round(score)));
+    }
+
+    models.forEach((m) => {
+      m.score = scoreModel(m);
+      m.pricePerM2 = m.price && m.surface ? m.price / m.surface : 999;
+    });
+
+    const el = {
+      search: document.getElementById("search"),
+      budget: document.getElementById("budget"),
+      surface: document.getElementById("surface"),
+      boundary: document.getElementById("boundary"),
+      slope: document.getElementById("slope"),
+      sort: document.getElementById("sort"),
+      rows: document.getElementById("modelRows"),
+      topCards: document.getElementById("topCards"),
+      tabs: document.getElementById("tabs"),
+      modelCount: document.getElementById("modelCount")
+    };
+
+    function filteredModels() {
+      const q = el.search.value.trim().toLowerCase();
+      const budget = Number(el.budget.value);
+      const surface = Number(el.surface.value);
+      const slope = Number(el.slope.value);
+      const boundary = el.boundary.value;
+
+      return models
+        .filter((m) => activeCategory === "all" || m.category === activeCategory)
+        .filter((m) => !q || `${m.brand} ${m.model} ${m.navigation} ${m.pros.join(" ")} ${m.cons.join(" ")}`.toLowerCase().includes(q))
+        .filter((m) => !m.price || m.price <= budget)
+        .filter((m) => m.surface >= surface)
+        .filter((m) => m.slope >= slope)
+        .filter((m) => matchesBoundaryFilter(m, boundary))
+        .sort(sorter(el.sort.value || tableSort));
+    }
+
+    function sorter(key) {
+      return (a, b) => {
+        if (key === "price") return (a.price || 999999) - (b.price || 999999);
+        if (key === "surface") return b.surface - a.surface;
+        if (key === "brand") return `${a.brand} ${a.model}`.localeCompare(`${b.brand} ${b.model}`);
+        return b.score - a.score || (a.price || 999999) - (b.price || 999999);
+      };
+    }
+
+    function badgeFor(m) {
+      if (m.score >= 78) return `<span class="badge good">Très adapté</span>`;
+      if (m.score >= 58) return `<span class="badge warn">À considérer</span>`;
+      return `<span class="badge bad">Peu adapté</span>`;
+    }
+
+    function renderCards(list) {
+      const top = list.slice(0, 6);
+      el.topCards.innerHTML = top.map((m) => `
+        <article class="model-card">
+          <div class="model-head">
+            <div>
+              <div class="brand">${m.brand}</div>
+              <div class="model-title">${m.model}</div>
+            </div>
+            <div class="score">${m.score}</div>
+          </div>
+          <div class="badges">
+            ${badgeFor(m)}
+            <span class="badge">${installationLabel(m)}</span>
+            <span class="badge">${m.confidence}</span>
+          </div>
+          <div class="specs">
+            <div class="spec"><b>${formatPrice(m.price)}</b><span>prix indicatif</span></div>
+            <div class="spec"><b>${m.surface} m²</b><span>surface max</span></div>
+            <div class="spec"><b>${m.slope} %</b><span>pente max</span></div>
+            <div class="spec"><b>${m.noise || "n.c."} dB</b><span>bruit</span></div>
+          </div>
+          <div class="pros-cons">
+            <div>
+              <strong>Avantages</strong>
+              <ul>${m.pros.slice(0, 3).map((x) => `<li>${x}</li>`).join("")}</ul>
+            </div>
+            <div>
+              <strong>Points d'attention</strong>
+              <ul>${m.cons.slice(0, 3).map((x) => `<li>${x}</li>`).join("")}</ul>
+            </div>
+          </div>
+          <a href="${m.source}" target="_blank" rel="noreferrer">Voir la source</a>
+        </article>
+      `).join("");
+    }
+
+    function renderRows(list) {
+      el.rows.innerHTML = list.map((m) => `
+        <tr>
+          <td><strong>${m.score}</strong><br>${badgeFor(m)}</td>
+          <td>${m.brand}</td>
+          <td><strong>${m.model}</strong><br><span class="note">${m.confidence}</span></td>
+          <td>${formatPrice(m.price)}<br><span class="note">${m.pricePerM2 < 900 ? `${m.pricePerM2.toFixed(2)} €/m²` : ""}</span></td>
+          <td>${m.surface} m²</td>
+          <td>${installationLabel(m)}</td>
+          <td>${m.navigation}</td>
+          <td>${m.slope} %</td>
+          <td>${m.pros.join("<br>")}</td>
+          <td>${m.cons.join("<br>")}</td>
+          <td><a href="${m.source}" target="_blank" rel="noreferrer">source</a></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTabs() {
+      el.tabs.innerHTML = Object.entries(categoryLabels).map(([key, label]) => {
+        const count = key === "all" ? models.length : models.filter((m) => m.category === key).length;
+        return `<button class="tab ${activeCategory === key ? "active" : ""}" data-category="${key}">${label} (${count})</button>`;
+      }).join("");
+    }
+
+    function render() {
+      const list = filteredModels();
+      el.modelCount.textContent = models.length;
+      renderCards(list);
+      renderRows(list);
+      renderTabs();
+    }
+
+    [el.search, el.budget, el.surface, el.boundary, el.slope, el.sort].forEach((input) => {
+      input.addEventListener("input", render);
+      input.addEventListener("change", render);
+    });
+
+    el.tabs.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      render();
+    });
+
+    document.querySelectorAll("th[data-key]").forEach((th) => {
+      th.addEventListener("click", () => {
+        tableSort = th.dataset.key;
+        el.sort.value = tableSort;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
